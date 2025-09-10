@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Toko Online</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1 class ="title">Daftar Produk</h1>
+    <div class="action">
+        <a href="{{ url_for('add') }}"><button class="btn primary">Tambah Produk</button></a>
+    </div>
+    <br>
+    <div class="card-list">
+        {% for p in peminjaman %}
+    <div class="card">
+        <h3>{{ p.namaProduk }}</h3>
+        <p>{{ p.harga }}</p>
+        <p>{{ p.stok }}</p>
+        <p>{{ p.deskripsi }}</p>
+        <div class="card-action">
+            <a href="{{ url_for('edit', id=p.id) }}"><button class="btn">Edit</button></a>
+            <a href="{{ url_for('delete', id=p.id) }}"><button class="btn danger">Hapus</button></a>
+        </div>
+    </div>
+    {% else %}
+    <p class="empty">Belum ada produk</p>
+    {% endfor %}
+    </div>
+</div>
+</body>
+</html>
